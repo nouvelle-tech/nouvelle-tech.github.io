@@ -1,44 +1,317 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
-  <!-- Page d'accueil -->
-  <url>
-    <loc>https://nouvelle-tech.github.io/index.html</loc>
-    <lastmod>2026-09-22</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan du site — Nouvelle Tech IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #030712;
+            --card-bg: rgba(10, 25, 47, 0.7);
+            --electric-blue: #0088ff;
+            --neon-cyan: #00f0ff;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 240, 255, 0.25);
+        }
 
-  <!-- Article 1 -->
-  <url>
-    <loc>https://nouvelle-tech.github.io/article-1.html</loc>
-    <lastmod>2026-09-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-  <!-- Article 2 -->
-  <url>
-    <loc>https://nouvelle-tech.github.io/article-2.html</loc>
-    <lastmod>2026-09-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
 
-  <!-- Article 3 -->
-  <url>
-    <loc>https://nouvelle-tech.github.io/article-3.html</loc>
-    <lastmod>2026-09-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
- <!-- Article 4 -->
-  <url>
-    <loc>https://nouvelle-tech.github.io/article-4.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0, 136, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.1) 0%, transparent 40%),
+                linear-gradient(rgba(3, 7, 18, 0.85), rgba(3, 7, 18, 0.85)),
+                repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0, 240, 255, 0.04) 50px),
+                repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0, 240, 255, 0.04) 50px);
+            z-index: -1;
+        }
 
-</urlset>
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px 10%;
+            border-bottom: 1px solid var(--border-glow);
+            backdrop-filter: blur(12px);
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 136, 255, 0.15);
+        }
+
+        .menu-container {
+            position: absolute;
+            top: 25px;
+            left: 30px;
+        }
+
+        .burger-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .burger-btn:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        .burger-line {
+            width: 22px;
+            height: 2px;
+            background-color: var(--neon-cyan);
+            box-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        .menu-dropdown {
+            position: absolute;
+            top: 55px;
+            left: 0;
+            background: rgba(3, 7, 18, 0.95);
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            width: 200px;
+            padding: 10px 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            z-index: 1000;
+        }
+
+        .menu-dropdown.active {
+            display: block;
+        }
+
+        .menu-dropdown a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .menu-dropdown a:hover {
+            background: rgba(0, 136, 255, 0.2);
+            color: var(--neon-cyan);
+            padding-left: 25px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            filter: drop-shadow(0 0 10px var(--neon-cyan));
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 12px var(--electric-blue), 0 0 25px var(--neon-cyan);
+            letter-spacing: 3px;
+        }
+
+        .header-banner-center {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+        }
+
+        .main-container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .sitemap-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.9rem;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .intro-text {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            color: var(--neon-cyan);
+            margin: 24px 0 12px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        a.page-link {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        a.page-link:hover {
+            color: var(--neon-cyan);
+            border-bottom-style: solid;
+        }
+
+        .nav-buttons {
+            margin-top: 32px;
+        }
+
+        .btn-nav {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid var(--neon-cyan);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .btn-nav:hover {
+            background: rgba(0, 240, 255, 0.15);
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 0;
+            border-top: 1px solid rgba(0, 240, 255, 0.1);
+            color: var(--text-muted);
+            margin-top: 50px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="menu-container">
+            <div class="burger-btn" onclick="toggleMenu()" title="Menu">
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+            </div>
+            <div class="menu-dropdown" id="menuDropdown">
+                <a href="index.html">Accueil</a>
+                <a href="categories.html">Catégories</a>
+                <a href="archives.html">Archives</a>
+                <a href="bio.html">À propos &amp; Bio</a>
+            </div>
+        </div>
+
+        <a href="index.html" class="logo-container">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span class="logo-text">NOUVELLE TECH IA</span>
+        </a>
+
+        <a href="index.html">
+            <img src="image23.png" alt="Bannière Tech" class="header-banner-center">
+        </a>
+    </header>
+
+    <main class="main-container">
+        <section class="sitemap-card">
+            <h1>Plan du site</h1>
+            <p class="intro-text">Accès direct à l'accueil et aux derniers articles publiés sur Nouvelle Tech IA (le reste du catalogue est géré dynamiquement via <code>articles.js</code>).</p>
+
+            <h2>Pages &amp; Articles</h2>
+            <ul>
+                <li><a class="page-link" href="index.html">Accueil — Nouvelle Tech IA</a></li>
+                <li><a class="page-link" href="article-9.html">Article 9 — Santé et quotidien : pourquoi l'IA n'est pas toujours bonne conseillère</a></li>
+                <li><a class="page-link" href="article-8.html">Article 8 — IA et jeux vidéo</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="index.html" class="btn-nav">&larr; Retour à l'accueil</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Nouvelle tech IA — Propulsion Blue-Tech &amp; GitHub Pages</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const dropdown = document.getElementById('menuDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('.menu-container')) {
+                const dropdown = document.getElementById('menuDropdown');
+                if (dropdown.classList.contains('active')) {
+                    dropdown.classList.remove('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
