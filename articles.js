@@ -1,5 +1,11 @@
 const tousLesArticles = [
-    {
+   {
+        id: 9,
+        titre: "Santé et quotidien : pourquoi l'IA n'est pas toujours bonne conseillère",
+        tag: "Santé & Esprit Critique",
+        extrait: "Entre l'alerte de l'ANSM sur les erreurs médicamenteuses liées à l'IA et le réflexe des réponses toutes faites, garder l'esprit critique face aux chatbots reste vital.",
+        url: "article-9.html"
+    }, {
         id: 8,
         titre: "IA dans les jeux vidéo et protection des mineurs : pourquoi la vigilance des parents reste indispensable",
         tag: "Jeux Vidéo & Sécurité",
