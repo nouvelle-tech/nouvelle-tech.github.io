@@ -1,5 +1,15 @@
 const tousLesArticles = [
    {
+    id: 10,
+    title: "IA et objets connectés en neuroréadaptation : le potentiel clinique du SensorFM",
+    date: "2026-12-08",
+    category: "IA & Santé",
+    image: "image-article-10.png",
+    url: "article-10.html",
+    sourceUrl: "https://neuronup.com/fr/investigation/lignes-de-recherche/wearables-et-intelligence-artificielle-en-neurorehabilitation-le-potentiel-clinique-du-sensorfm/?hl=fr-BE",
+    excerpt: "Comment SensorFM exploite les données des objets connectés comme aide indicative en neuroréadaptation, sans jamais remplacer l'avis d'un médecin."
+},
+   {
         id: 9,
         titre: "Santé et quotidien : pourquoi l'IA n'est pas toujours bonne conseillère",
         tag: "Santé & Esprit Critique",
