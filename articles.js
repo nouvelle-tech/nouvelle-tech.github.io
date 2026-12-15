@@ -1,5 +1,13 @@
 const tousLesArticles = [
    {
+        id: 11,
+        titre: "Muse, l'agent IA de Meta : un bon départ en version bêta, mais des initiatives à cadrer",
+        tag: "IA Agentique & Vie Privée",
+        date: "15 Décembre 2026",
+        categorie: "IA & Outils",
+        url: "article-11.html"
+    },
+   {
         id: 10,
         titre: "IA et objets connectés en neuroréadaptation : le potentiel clinique du SensorFM",
         date: "8 Décembre 2026",
